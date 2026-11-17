@@ -68,6 +68,8 @@
 - **OpenCode** — `SUPER+A` toggles it as a left panel; it runs only while open. The old AI
   sidebar stays on `SUPER+B` and `SUPER+O`
 - **NVIDIA tools** — `nvidia-ai image "prompt"` and `nvidia-ai parse file.png`
+- **Icons** — WhiteSur (macOS Big Sur style, dark variant) for GTK, KDE and Qt apps,
+  also set in kde-material-you-colors so wallpaper changes keep it
 - **Cursor** — Bibata in Dracula purple, built by `make-dracula-cursor`
 - **Custom keybind** — Windows-style `Alt+Tab` workspace switcher (`dotfiles/.config/hypr/custom/`):
   tap = flip to previous workspace; hold Alt + tab = overview picker cycling only

@@ -164,8 +164,10 @@ if ! command -v paru >/dev/null; then
     ( cd "$tmp" && makepkg -si --noconfirm ); rm -rf "$tmp"
 fi
 # hyprland-plugin-hyprbars: window title bars (loaded in custom/execs.lua); it
-# pins the Hyprland minor version, so rebuild it after Hyprland updates
-paru -S --needed --noconfirm sddm-sugar-dark oh-my-posh-bin asdf-vm hyprland-plugin-hyprbars || true
+# pins the Hyprland minor version, so rebuild it after Hyprland updates.
+# whitesur-icon-theme: macOS Big Sur style icons (set in "end-4 settings")
+paru -S --needed --noconfirm sddm-sugar-dark oh-my-posh-bin asdf-vm hyprland-plugin-hyprbars \
+    whitesur-icon-theme || true
 
 # ---------------------------------------------------------------------------
 msg "LunarVim (lvim — the dotfiles set EDITOR=lvim, alias vim=lvim)"
@@ -234,6 +236,21 @@ if [[ -f "$KMYC_CONF" ]]; then
         sed -i -E 's/^[#[:space:]]*disable_konsole[[:space:]]*=.*/disable_konsole = True/' "$KMYC_CONF"
     else
         printf '\ndisable_konsole = True\n' >> "$KMYC_CONF"
+    fi
+fi
+# Big Sur icons (WhiteSur). kde-material-you-colors sets KDE's icon theme on
+# every wallpaper change, so point it at WhiteSur as well
+if [[ -d /usr/share/icons/WhiteSur-dark ]]; then
+    if [[ -f "$KMYC_CONF" ]]; then
+        sed -i -E 's/^iconslight[[:space:]]*=.*/iconslight = WhiteSur-light/;
+                   s/^iconsdark[[:space:]]*=.*/iconsdark = WhiteSur-dark/' "$KMYC_CONF"
+    fi
+    gsettings set org.gnome.desktop.interface icon-theme WhiteSur-dark || true
+    sed -i 's/^gtk-icon-theme-name=.*/gtk-icon-theme-name=WhiteSur-dark/' \
+        "$HOME/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini" || true
+    kwriteconfig6 --file kdeglobals --group Icons --key Theme WhiteSur-dark || true
+    if [[ -f "$HOME/.config/qt6ct/qt6ct.conf" ]]; then
+        sed -i 's/^icon_theme=.*/icon_theme=WhiteSur-dark/' "$HOME/.config/qt6ct/qt6ct.conf"
     fi
 fi
 # end-4 pulls in nautilus; Dolphin is the file manager (and the KDE portal does
